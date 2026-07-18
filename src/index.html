@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Terminal</title>
+  <link rel="stylesheet" href="vendor/xterm.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="titlebar" class="hidden">
+    <div id="tabs"></div>
+    <div class="spacer"></div>
+    <button id="min-btn" title="Minimize">&#x2500;</button>
+    <button id="max-btn" title="Maximize">&#x25A1;</button>
+    <button id="close-btn" title="Close">&times;</button>
+  </div>
+  <div id="titlebar-trigger"></div>
+
+  <!-- Zen-style sidebar: slides in from the left edge; hovering a rail icon
+       opens its flyout panel. Panel bodies are rendered by main.js. -->
+  <div id="sidebar-trigger"></div>
+  <aside id="sidebar" class="hidden">
+    <nav id="sb-rail">
+      <button class="sb-icon" id="sb-new" data-panel="panel-new" title="New tile">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button class="sb-icon" id="sb-home" data-panel="panel-home" title="New session (click: launcher)">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><path d="M17.25 13.8v6.9M13.8 17.25h6.9"/></svg>
+      </button>
+      <button class="sb-icon" id="sb-usage" data-panel="panel-usage" title="Usage tracker">
+        <svg viewBox="0 0 24 24"><path d="M3 13h3.5l2.5-6.5 4 11 2.5-6.5H21"/></svg>
+      </button>
+      <button class="sb-icon" id="sb-projects" data-panel="panel-projects" title="Projects">
+        <svg viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2.2 2.3h7.3A2.5 2.5 0 0 1 21 9.8v6.7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"/></svg>
+      </button>
+      <button class="sb-icon" id="sb-history" data-panel="panel-history" title="Workspace history">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+      </button>
+      <button class="sb-icon" id="sb-workers" data-panel="panel-workers" title="Worker Meeting">
+        <svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M12 8V5M9 12.5h.01M15 12.5h.01M8.5 16h7"/><circle cx="12" cy="3.5" r="1.2"/></svg>
+      </button>
+      <div class="sb-flex"></div>
+      <button class="sb-icon" id="sb-settings" data-panel="panel-settings" title="Settings">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9.5" cy="7" r="2.2"/><circle cx="15" cy="12" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>
+      </button>
+      <button class="sb-icon" id="sb-keys" data-panel="panel-keys" title="Shortcuts">
+        <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10.3 10h.01M14.1 10h.01M17.9 10h.01M6.5 14h.01M17.9 14h.01M9.5 14h5.5"/></svg>
+      </button>
+    </nav>
+    <div id="sb-panels">
+      <section class="sb-panel" id="panel-new"></section>
+      <section class="sb-panel" id="panel-home"></section>
+      <section class="sb-panel" id="panel-usage"></section>
+      <section class="sb-panel" id="panel-projects"></section>
+      <section class="sb-panel" id="panel-history"></section>
+      <section class="sb-panel" id="panel-workers"></section>
+      <section class="sb-panel" id="panel-settings"></section>
+      <section class="sb-panel" id="panel-keys"></section>
+    </div>
+  </aside>
+
+  <div id="terminals"></div>
+  <div id="drop-overlay"><span>Drop to paste path</span></div>
+  <div id="toast"></div>
+  <script src="vendor/xterm.js"></script>
+  <script src="vendor/addon-fit.js"></script>
+  <script src="vendor/addon-unicode11.js"></script>
+  <script src="vendor/addon-webgl.js"></script>
+  <script src="vendor/addon-canvas.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

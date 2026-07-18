@@ -1,0 +1,26 @@
+# deps
+node_modules/
+
+# generated / build output
+dist/
+release/
+src/vendor/
+src-tauri/target/
+src-tauri/gen/
+*.exe.old-*
+
+# verify artifacts
+__pycache__/
+scripts/rv-*.png
+scripts/_shots/
+scripts/.tmp-*/
+
+# logs
+*.log
+
+# Local workspace instructions and machine-only helpers
+CLAUDE.md
+scripts/_build-grok.bat
+scripts/_build-here.bat
+scripts/_build-worker-bin.bat
+scripts/_test-broker.bat

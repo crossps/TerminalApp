@@ -1,0 +1,53 @@
+[package]
+name = "terminal-app"
+version = "1.0.0"
+edition = "2021"
+default-run = "TerminalApp"
+
+[lib]
+name = "terminal_app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "TerminalApp"
+path = "src/main.rs"
+
+[[bin]]
+name = "terminalapp-worker"
+path = "src/bin/terminalapp-worker.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["image-ico"] }
+portable-pty = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "v7", "serde"] }
+parking_lot = "0.12"
+open = "5"
+arboard = { version = "3", default-features = false, features = ["image-data"] }
+clipboard-win = "5"
+fs2 = "0.4"
+png = "0.17"
+ureq = "2"
+rfd = { version = "0.15", default-features = false }
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_Security_Authorization",
+  "Win32_Storage_FileSystem",
+  "Win32_System_IO",
+  "Win32_System_JobObjects",
+  "Win32_System_Pipes",
+  "Win32_System_Threading"
+] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

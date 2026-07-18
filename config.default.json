@@ -1,0 +1,92 @@
+{
+  "defaultCwd": null,
+  "tabTitle": "cwd",
+  "startFullscreen": false,
+  "landing": {
+    "enabled": true
+  },
+  "recentFolders": [],
+  "workspaces": [],
+  "profileOrder": [],
+  "fontFamily": "Cascadia Mono, Consolas, monospace",
+  "fontSize": 14,
+  "scrollback": 5000,
+  "renderer": "canvas",
+  "usageBar": {
+    "enabled": true,
+    "refreshSeconds": 120,
+    "profiles": ["claude"]
+  },
+  "copyOnSelect": true,
+  "cursorBlink": false,
+  "cursorStyle": "block",
+  "workerMeeting": {
+    "defaults": {
+      "maxParallel": 4,
+      "timeoutSec": 3600,
+      "isolation": "auto"
+    },
+    "adapters": {
+      "claude": { "defaultModel": null },
+      "codex": { "defaultModel": null },
+      "grok": { "defaultModel": "grok-4.5" },
+      "opencode": { "defaultModel": null }
+    },
+    "maxConcurrency": 8,
+    "maxDepth": 1,
+    "fallbacks": [],
+    "preferExternalWorkers": true,
+    "requireReports": true,
+    "leadMustVerify": true,
+    "permissions": {
+      "research": "readOnly",
+      "review": "readOnly",
+      "testing": "workspaceWrite",
+      "implementation": "workspaceWrite"
+    }
+  },
+  "theme": {
+    "background": "#000000",
+    "foreground": "#dddddd",
+    "cursor": "#ffffff",
+    "selectionBackground": "#2f5d8a",
+    "selectionInactiveBackground": "#2a4a6b"
+  },
+  "profiles": {
+    "claude": {
+      "name": "Claude Code",
+      "command": "powershell.exe",
+      "args": ["-NoExit", "-Command", "claude"],
+      "cwd": null,
+      "env": null
+    },
+    "codex": {
+      "name": "Codex",
+      "command": "powershell.exe",
+      "args": ["-NoExit", "-Command", "codex"],
+      "cwd": null,
+      "env": null
+    },
+    "grok": {
+      "name": "Grok",
+      "command": "powershell.exe",
+      "args": ["-NoExit", "-Command", "grok"],
+      "cwd": null,
+      "env": null
+    },
+    "opencode": {
+      "name": "OpenCode",
+      "command": "powershell.exe",
+      "args": ["-NoExit", "-Command", "opencode"],
+      "cwd": null,
+      "env": null
+    },
+    "default": {
+      "name": "PowerShell",
+      "command": "powershell.exe",
+      "args": [],
+      "cwd": null,
+      "env": null
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "terminal-app",
+  "version": "1.0.0",
+  "description": "A native Windows terminal workspace for tiled coding-agent sessions, local usage visibility, and provider-neutral worker orchestration.",
+  "private": true,
+  "license": "MIT",
+  "author": "crossps",
+  "homepage": "https://github.com/crossps/TerminalApp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crossps/TerminalApp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/crossps/TerminalApp/issues"
+  },
+  "scripts": {
+    "postinstall": "node scripts/copy-vendor.js",
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "dev:claude": "tauri dev -- -- --profile=claude",
+    "dev:codex": "tauri dev -- -- --profile=codex",
+    "dev:grok": "tauri dev -- -- --profile=grok",
+    "dev:opencode": "tauri dev -- -- --profile=opencode",
+    "test": "cargo test --manifest-path src-tauri/Cargo.toml --lib",
+    "verify:frontend": "node scripts/verify-frontend.js",
+    "build": "cargo build --manifest-path src-tauri/Cargo.toml --release --bin terminalapp-worker && tauri build --no-bundle && node scripts/make-launchers.js"
+  },
+  "dependencies": {
+    "@xterm/addon-canvas": "^0.7.0",
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/addon-unicode11": "^0.8.0",
+    "@xterm/addon-webgl": "^0.18.0",
+    "@xterm/xterm": "^5.5.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "playwright-core": "^1.61.1",
+    "rcedit": "^5.0.2"
+  }
+}
