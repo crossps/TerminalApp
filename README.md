@@ -15,14 +15,15 @@ TerminalApp is a native terminal workspace for people who use several coding age
 
 Claude Code, Codex, Grok, OpenCode, and PowerShell are supported as launch profiles. TerminalApp does not replace those tools, proxy their conversations, or choose their models. Your installed CLI remains the authority.
 
-## What makes it different
+## Built for real multi-agent work
 
-- **A workspace is more than a tab.** Split any tile horizontally or vertically, resize gutters, rearrange panes, mix agents, and persist the complete tree.
+- **A workspace is more than a tab.** Split any tile horizontally or vertically, resize gutters, rearrange panes, mix agents, and persist the complete tree—not just a fixed grid.
 - **Fast return to context.** Recent projects and named workspace layouts reopen with their folders and terminal assignments intact.
 - **The terminal still behaves like a terminal.** ConPTY, xterm.js, native clipboard access, file drag-and-drop, image-to-temp-file paste, bracket-aware multiline paste, and mouse-mode TUI handling are built in.
 - **Agent readiness is visible before launch.** Missing CLIs remain visible with an explanation instead of failing into a blank pane.
-- **Usage without another web dashboard.** Optional local meters show Claude, Codex, and Grok limits using the credentials already managed by their installed CLIs.
-- **Workers stay local and explicit.** A provider-neutral broker lets a lead agent delegate bounded jobs through MCP. No crew is hired by default; choosing no crew means the lead does the work itself.
+- **Every provider's allowance is visible together.** Claude, Codex, and Grok limits, reset clocks, plans, and warning states share one compact panel.
+- **Workers stay local and explicit.** A provider-neutral broker lets a lead delegate bounded jobs through MCP, while TerminalApp tracks the work, artifacts, and verification state.
+- **Custom agents are first-class profiles.** Add, reorder, edit, and launch your own terminal commands alongside the built-in providers.
 
 ## Tiled sessions
 
@@ -42,16 +43,45 @@ TerminalApp uses a recursive split tree rather than a fixed grid. Add panes wher
 
 Move the pointer to the left edge for the floating command rail: add a tile, start a session, reopen a project, inspect usage, view worker meetings, or adjust terminal settings without surrendering screen space permanently.
 
+## One usage view for every provider
+
+![TerminalApp multi-provider usage tracker](docs/images/terminalapp-usage.png)
+
+The usage panel answers the question that usually sends you through three browser tabs: **how much room is left before the next reset?** It presents every wired provider together, regardless of which terminal currently has focus.
+
+- Claude shows the five-hour session window, weekly total, and model-specific weekly allowance.
+- Codex shows its session and weekly windows, plus banked limit resets and their expiry.
+- Grok shows its current billing period and next reset.
+- Plan names, percentages, countdowns, and warning states use the same visual language across providers.
+
+TerminalApp does not infer usage from your prompts or terminal contents. The optional tracker contacts the providers' usage endpoints using authentication already managed by their installed CLIs, caches the result locally, and backs off when a provider is unavailable or rate-limited.
+
 ## Local worker orchestration
 
 TerminalApp ships a native Rust worker broker and an MCP/CLI helper, `terminalapp-worker.exe`.
+
+![TerminalApp worker Meeting Room](docs/images/terminalapp-meeting-room.png)
+
+The Meeting Room is a monitor, not another prompt form. The lead agent creates bounded assignments through MCP; TerminalApp gives you one place to inspect who ran them, with which provider and permission policy, what they returned, and whether the result has been verified.
 
 1. Choose a worker provider and optional model for a workspace—or leave **None** selected.
 2. The interactive lead decides whether a task benefits from delegation and submits bounded work through MCP.
 3. The broker applies concurrency, timeout, depth, isolation, and permission policy.
 4. Results, attempts, artifact paths, and verification state are written to a local append-only ledger and surfaced in the Meeting Room.
 
-Provider CLIs own authentication. TerminalApp does not collect API keys, does not silently substitute another provider, and does not grant unrestricted worker permissions through the UI.
+Running work can be cancelled; completed sessions can be opened in a tile, resumed, retried, or reassigned. A meeting stays in `awaiting_verification` until the lead explicitly marks it verified.
+
+Provider CLIs own authentication. TerminalApp does not collect API keys, silently substitute another provider, or grant unrestricted worker permissions through the UI. Every new workspace begins with **None**: no worker provider is preselected and there is no hidden fallback ladder.
+
+## Terminal behavior, finished properly
+
+TerminalApp is not a web dashboard styled to resemble a console. Each pane is a native ConPTY session with independent scrollback, rendering, working directory, and process lifecycle.
+
+- Drag files into a pane, paste images as temporary file paths, and use bracket-aware multiline paste without mangling shell input.
+- Middle-click autoscroll and mouse-wheel routing work per pane, including terminal applications that own their alternate screen.
+- Clipboard handling remains predictable in mouse-mode TUIs, where an ordinary browser-style right-click can otherwise paste twice.
+- Provider-specific launchers share the same application and configuration while opening directly into Claude Code, Codex, Grok, OpenCode, or the general workspace launcher.
+- Availability checks explain a missing CLI before launch; customized commands remain usable without pretending the stock executable exists.
 
 ## Download
 

@@ -647,6 +647,9 @@ async function newPage(browser, baseUrl, profile, errors, options = {}) {
     document.querySelector('#panel-usage .u-row .u-fill').className.includes('warn')));
   await page.waitForTimeout(300);
   check('reset countdown present', await page.locator('#panel-usage .u-reset').count() >= 1);
+  if (DOCS_SHOTS_DIR) {
+    await page.screenshot({ path: path.join(DOCS_SHOTS_DIR, 'terminalapp-usage.png') });
+  }
 
   // Models & effort is GONE (removed 2026-07-09) — no rail icon, no panel,
   // and the app never injects model/effort flags (see check in section 3).
@@ -1108,6 +1111,9 @@ async function newPage(browser, baseUrl, profile, errors, options = {}) {
     return /Resume worker/.test(text) && /Reassign/.test(text);
   }));
   check('awaiting meeting requires explicit lead verification', await page.locator('.meeting-view.active .mr-primary', { hasText: 'Lead verified' }).count() === 1);
+  if (DOCS_SHOTS_DIR) {
+    await page.screenshot({ path: path.join(DOCS_SHOTS_DIR, 'terminalapp-meeting-room.png') });
+  }
   await page.locator('.meeting-view.active .mr-primary', { hasText: 'Lead verified' }).click();
   await page.waitForTimeout(300);
   check('lead verification updates meeting status', await page.evaluate(() =>
