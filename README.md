@@ -60,18 +60,39 @@ TerminalApp does not infer usage from your prompts or terminal contents. The opt
 
 TerminalApp ships a native Rust worker broker and an MCP/CLI helper, `terminalapp-worker.exe`.
 
-![TerminalApp worker Meeting Room](docs/images/terminalapp-meeting-room.png)
+### The orchestrator and its worker crew are independent
+
+Your interactive tile is the **orchestrator**. Its provider, model, and effort stay under that CLI's control; TerminalApp never injects worker model settings into it. The **worker crew** is a separate per-workspace choice.
+
+That means a Claude Code tile can orchestrate Grok workers on `grok-4.5`, a Codex tile can orchestrate Claude workers on a Claude model you specify, or any orchestrator can start provider-neutral with no default crew.
+
+| Layer | What you choose | Model authority | What it does |
+|---|---|---|---|
+| Interactive orchestrator | Claude Code, Codex, Grok, OpenCode, PowerShell, or a custom profile | Choose the model inside that CLI | Runs the session and decides whether work should be delegated |
+| TerminalApp worker crew | A default worker provider plus an optional model identifier | Type any model identifier supported by that provider; its CLI validates it | Supplies the default provider/model for bounded MCP assignments in that workspace |
+
+![TerminalApp live worker crew flyout](docs/images/terminalapp-worker-flyout.png)
+
+The compact **Worker Meeting** flyout lets you change the crew for the active workspace without restarting its terminals. The new provider/model is used on the next delegation; running sessions are not killed or respawned. It also shows who is on the clock, completed and interrupted work, and quick actions for reports or cancellation.
+
+Choosing **None** means **no default crew**. A delegation that does not deliberately name a provider is handed back to the orchestrator, so TerminalApp does not bias the session toward Claude, Codex, Grok, or any hidden fallback. The orchestrator can still make an explicit assignment to a provider—and specify a model for that assignment—when the task calls for it. An explicit per-assignment choice takes precedence over the workspace crew.
+
+Every new workspace begins with **None**, and a crew selected for one workspace is never silently carried into the next one.
+
+### The Meeting Room is the audit trail
+
+![TerminalApp full worker Meeting Room](docs/images/terminalapp-meeting-room.png)
 
 The Meeting Room is a monitor, not another prompt form. The lead agent creates bounded assignments through MCP; TerminalApp gives you one place to inspect who ran them, with which provider and permission policy, what they returned, and whether the result has been verified.
 
-1. Choose a worker provider and optional model for a workspace—or leave **None** selected.
+1. Choose a default worker provider and any provider-supported model identifier—or leave **None** selected for provider-neutral behavior.
 2. The interactive lead decides whether a task benefits from delegation and submits bounded work through MCP.
 3. The broker applies concurrency, timeout, depth, isolation, and permission policy.
 4. Results, attempts, artifact paths, and verification state are written to a local append-only ledger and surfaced in the Meeting Room.
 
 Running work can be cancelled; completed sessions can be opened in a tile, resumed, retried, or reassigned. A meeting stays in `awaiting_verification` until the lead explicitly marks it verified.
 
-Provider CLIs own authentication. TerminalApp does not collect API keys, silently substitute another provider, or grant unrestricted worker permissions through the UI. Every new workspace begins with **None**: no worker provider is preselected and there is no hidden fallback ladder.
+Provider CLIs own authentication. TerminalApp does not collect API keys, silently substitute another provider, or grant unrestricted worker permissions through the UI.
 
 ## Terminal behavior, finished properly
 

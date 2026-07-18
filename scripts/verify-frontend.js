@@ -955,6 +955,9 @@ async function newPage(browser, baseUrl, profile, errors, options = {}) {
       && options.includes('codex')
       && [...select.options].some((option) => option.value === 'opencode' && option.disabled);
   }));
+  if (DOCS_SHOTS_DIR) {
+    await page.screenshot({ path: path.join(DOCS_SHOTS_DIR, 'terminalapp-worker-flyout.png') });
+  }
   const spawnsBeforeRecrew = await page.evaluate(() =>
     window.__stubCalls.filter((call) => call.cmd === 'pty_spawn').length);
   await page.locator('#panel-workers .wk-crew-select').selectOption('claude');
